@@ -1,0 +1,257 @@
+/* ===========================================================
+   NOVA PRO — Sidebar + Topbar + Card UI (PyQt5 QSS)
+   (theme.py ile değiştirilen anahtarlarla uyumlu)
+   =========================================================== */
+
+/* ---- Genel ------------------------------------------------ */
+* { outline: none; }
+QWidget {
+  background: #0E141B;            /* ROOT_BG */
+  color: #E6EDF3;                 /* TEXT */
+  font-family: "Segoe UI", "Inter", "Helvetica", "Arial";
+  font-size: 10.5pt;
+}
+
+/* ---- Scrollbar ------------------------------------------- */
+QScrollBar:vertical, QScrollBar:horizontal {
+  background: #0E141B;            /* ROOT_BG */
+  border: none;
+  margin: 0;
+  width: 10px; height: 10px;
+}
+QScrollBar::handle:vertical, QScrollBar::handle:horizontal {
+  background: #1F2A3A;            /* BORDER */
+  border-radius: 6px;
+  min-height: 28px; min-width: 28px;
+}
+QScrollBar::handle:hover { background: #0E1726; }  /* INPUT_BG */
+QScrollBar::add-line, QScrollBar::sub-line { width:0; height:0; }
+
+/* ---- Sidebar --------------------------------------------- */
+#Sidebar {
+  background: #0B1117;            /* CARD_BG */
+  border-right: 1px solid #111927;/* DIVIDER */
+}
+#SidebarTitle {
+  color: #8AB4FF;                 /* TITLE */
+  font-weight: 700;
+  font-size: 13pt;
+  padding: 12px 12px;
+}
+QPushButton#NavButton {
+  background: transparent;
+  color: #D1D7E0;                 /* TEXT_2 */
+  border: none;
+  text-align: left;
+  padding: 10px 14px;
+  border-radius: 10px;
+  margin: 2px 10px;
+  font-weight: 600;
+  letter-spacing: .2px;
+}
+QPushButton#NavButton:hover {
+  background: transparent;
+  border: 1px solid #A5F3FC;      /* BORD */
+}
+QPushButton#NavButton:checked {
+  background: qlineargradient(x1:0,y1:0,x2:1,y2:0,
+                              stop:0 #60A5FA, stop:1 #3B82F6); /* HOV0 → PRIM0 */
+  color: #FCFDFF;                 /* PRIM_TEXT — theme.py siyah/beyaz yapar */
+  border: 1px solid #3B82F6;      /* PRIM0 */
+}
+
+/* ---- Topbar ---------------------------------------------- */
+#Topbar {
+  background: rgba(17,25,39,0.7); /* TOPBAR_RGBA */
+  border-bottom: 1px solid #111927;/* DIVIDER */
+}
+#AppTitle {
+  color: #E6EDF3;                 /* TEXT */
+  font-size: 13pt;
+  font-weight: 700;
+}
+#SearchField {
+  background: #0E1726;            /* INPUT_BG */
+  border: 1px solid #1F2A3A;      /* BORDER */
+  color: #E6EDF3;                 /* TEXT */
+  padding: 8px 12px;
+  border-radius: 12px;
+}
+#SearchField:focus { border: 1px solid #3B82F6; } /* PRIM0 */
+
+/* ---- Kart / Panel ---------------------------------------- */
+QFrame#Card, QWidget#Card {
+  background: #0B1117;            /* CARD_BG */
+  border: 1px solid rgba(148,163,184,0.12);
+  border-radius: 16px;
+}
+QGroupBox {
+  background: #0B1117;            /* CARD_BG */
+  border: 1px solid rgba(148,163,184,0.12);
+  border-radius: 16px;
+  margin-top: 20px;
+}
+QGroupBox::title {
+  subcontrol-origin: margin;
+  left: 12px; top: -8px;
+  padding: 0 6px;
+  color: #93A4B8;
+  font-weight: 700;
+  background: #0B1117;            /* CARD_BG */
+}
+
+/* ---- Butonlar -------------------------------------------- */
+QPushButton {
+  background: qlineargradient(x1:0,y1:0,x2:1,y2:0,
+                              stop:0 #3B82F6, stop:1 #22D3EE); /* PRIM0 → PRIM1 */
+  color: #FCFDFF;                 /* PRIM_TEXT — otomatik siyah/beyaz */
+  border: 1px solid rgba(125, 211, 252, .5);
+  border-radius: 14px;
+  padding: 8px 14px;
+  font-weight: 700;
+}
+QPushButton:hover {
+  background: qlineargradient(x1:0,y1:0,x2:1,y2:0,
+                              stop:0 #60A5FA, stop:1 #38E3F9); /* HOV0 → HOV1 */
+  border-color: #A5F3FC;          /* BORD */
+}
+QPushButton:pressed {
+  background: #3B82F6;            /* PRIM0 */
+  padding-top: 9px; padding-bottom: 7px;
+}
+QPushButton:disabled {
+  background:#1F2A3A;             /* BORDER */
+  color:#6B7280;
+  border-color:#1F2A3A;           /* BORDER */
+}
+
+/* İkincil buton (objectName=Secondary) */
+QPushButton#Secondary {
+  background: #0E1726;            /* INPUT_BG */
+  color: #E6EDF3;                 /* TEXT */
+  border: 1px solid #1F2A3A;      /* BORDER */
+}
+QPushButton#Secondary:hover {
+  background: #1F2A3A;            /* BORDER */
+  border-color: #1F2A3A;
+}
+QPushButton#Secondary:pressed {
+  background: #0E1726;            /* INPUT_BG */
+}
+
+/* Tehlike (objectName=Danger) — yazı daima beyaz */
+QPushButton#Danger {
+  background: qlineargradient(x1:0,y1:0,x2:1,y2:0,
+                              stop:0 #EF4444, stop:1 #F87171);
+  border: 1px solid #DC2626;
+  color: #FFFFFF;
+}
+
+/* ---- Form elemanları ------------------------------------- */
+QLineEdit, QPlainTextEdit, QTextEdit, QComboBox,
+QSpinBox, QDoubleSpinBox, QDateEdit, QTimeEdit, QDateTimeEdit {
+  background: #0E1726;            /* INPUT_BG */
+  border: 1px solid #1F2A3A;      /* BORDER */
+  border-radius: 12px;
+  padding: 8px 10px;
+  color: #E6EDF3;                 /* TEXT */
+  selection-background-color: #1f3b76; /* SELECT_KEY */
+}
+QLineEdit::placeholder { color: #6B7280; }
+QLineEdit:focus, QPlainTextEdit:focus, QTextEdit:focus, QComboBox:focus,
+QSpinBox:focus, QDoubleSpinBox:focus, QDateEdit:focus, QTimeEdit:focus, QDateTimeEdit:focus {
+  border: 1px solid #3B82F6;      /* PRIM0 */
+}
+QComboBox QAbstractItemView {
+  background: #0E1726;            /* INPUT_BG */
+  color: #E6EDF3;                 /* TEXT */
+  border: 1px solid #1F2A3A;      /* BORDER */
+  selection-background-color: #1f3b76; /* SELECT_KEY */
+}
+
+/* ---- Tab / Pane ------------------------------------------ */
+QTabWidget::pane {
+  border: 1px solid rgba(148,163,184,0.12);
+  border-radius: 14px;
+  padding: 8px;
+  background: #0B1117;            /* CARD_BG */
+}
+QTabBar::tab {
+  background: #0E1726;            /* INPUT_BG */
+  color: #D1D7E0;                 /* TEXT_2 */
+  border: 1px solid #1F2A3A;      /* BORDER */
+  padding: 8px 16px;
+  margin-right: 6px;
+  border-top-left-radius: 12px;
+  border-top-right-radius: 12px;
+  font-weight: 600;
+}
+QTabBar::tab:selected {
+  background: qlineargradient(x1:0,y1:0,x2:1,y2:0,
+                              stop:0 #1F2A3A, stop:1 #0E1726); /* BORDER → INPUT_BG */
+  color: #8AB4FF;                 /* TITLE */
+  border: 1px solid #2A3A56;
+}
+
+/* ---- Table / Header -------------------------------------- */
+QHeaderView::section {
+  background: #0E1726;            /* INPUT_BG */
+  color: #B8C2D1;                 /* TEXT_3 */
+  padding: 8px 10px;
+  border: 1px solid #1F2A3A;      /* BORDER */
+  font-weight: 700;
+}
+QTableView, QTreeView {
+  background: #0B1117;            /* CARD_BG */
+  gridline-color: rgba(148,163,184,0.18);
+  border: 1px solid rgba(148,163,184,0.12);
+  border-radius: 12px;
+  outline: 0;
+  alternate-background-color: #0E1726; /* INPUT_BG */
+}
+QTableView::item, QTreeView::item { padding: 6px; }
+QTableView::item:hover, QTreeView::item:hover { background: #1F2A3A; } /* BORDER */
+QTableView::item:selected, QTreeView::item:selected {
+  background: #1f3b76;            /* SELECT_KEY */
+  color: #FCFDFF;                 /* PRIM_TEXT */
+}
+
+/* ---- Status / Toolbar / Menu ------------------------------ */
+QMenuBar, QToolBar, QStatusBar {
+  background: #0B1117;            /* CARD_BG */
+  color: #E6EDF3;                 /* TEXT */
+  border: 1px solid #111927;      /* DIVIDER */
+}
+QMenuBar::item:selected { background: #1F2A3A; } /* BORDER */
+
+/* ---- Progress & Slider ----------------------------------- */
+QProgressBar {
+  border: 1px solid rgba(148,163,184,0.12);
+  border-radius: 10px;
+  text-align: center;
+  background: #0B1117;            /* CARD_BG */
+  padding: 2px;
+  color: #E6EDF3;                 /* TEXT */
+}
+QProgressBar::chunk {
+  background: qlineargradient(x1:0,y1:0,x2:1,y2:0,
+                              stop:0 #3B82F6, stop:1 #22D3EE); /* PRIM0 → PRIM1 */
+  border-radius: 10px;
+}
+QSlider::groove:horizontal {
+  height: 6px; background: #1F2A3A; border-radius: 3px; /* BORDER */
+}
+QSlider::handle:horizontal {
+  width: 16px; height: 16px; margin: -6px 0;
+  border-radius: 8px; background: #3B82F6; /* PRIM0 */
+}
+
+/* ---- Tooltip --------------------------------------------- */
+QToolTip {
+  color: #0B1117;
+  background: #FEF9C3;
+  border: 1px solid #FDE68A;
+  padding: 6px 8px;
+  border-radius: 8px;
+  font-weight: 600;
+}

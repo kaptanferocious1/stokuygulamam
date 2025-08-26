@@ -1,0 +1,19 @@
+{
+  "extracted_to": "/mnt/data/StokUygulamam",
+  "py_file_count": 21,
+  "key_candidates": [
+    "/mnt/data/StokUygulamam/StokUygulamam/hareket_kayit.py",
+    "/mnt/data/StokUygulamam/StokUygulamam/logger.py",
+    "/mnt/data/StokUygulamam/StokUygulamam/main.py",
+    "/mnt/data/StokUygulamam/StokUygulamam/main_config.py",
+    "/mnt/data/StokUygulamam/StokUygulamam/receteler.py",
+    "/mnt/data/StokUygulamam/StokUygulamam/stokhareket.py",
+    "/mnt/data/StokUygulamam/StokUygulamam/stok_hareketleri_goruntule.py",
+    "/mnt/data/StokUygulamam/StokUygulamam/stok_hareket_geri_al.py",
+    "/mnt/data/StokUygulamam/StokUygulamam/uretimbaslat.py"
+  ],
+  "config_file": "/mnt/data/StokUygulamam/StokUygulamam/main_config.py",
+  "db_info": {
+    "DB_PATH": "stok.db"
+  }
+}
